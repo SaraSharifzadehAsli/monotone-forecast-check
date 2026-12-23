@@ -1,0 +1,5 @@
+share of the PAV cost from the 10% of test wells whose true series rises most (chosen after the fact): 104%
+PAV cost on the other 90% of wells: -0.9% of their MSE; on the top 10%: +49.2%
+test wells where PAV lowers the error: 69%
+PAV cost, all test wells: +17.5%
+PAV cost, keeping only wells with no zero-production month in 13-60 (942 of 1356 wells): -0.6%

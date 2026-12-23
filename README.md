@@ -41,11 +41,15 @@ of a well's life.
 - 49% of the unconstrained network's forecasts rise by more than about 1% at least once.
 - Making the forecasts monotone raised the mean MSE by 17.5% on average (12.5% to 33.3% across
   splits), with either method. The median well barely changed.
-- **The whole cost comes from a few wells** (`analyze_cost.py`). On the 10% of test wells whose true
-  series rises the most, the projection raised the MSE by 49%. On the other 90% it lowered it by
-  0.9%, and it lowered the error for 69% of all test wells. In 37% of the forecast months the true
-  value is higher than the month before, and large rises (likely restarts after shut-ins, or new
-  stimulation) are exactly what a monotone forecast cannot follow.
+- **The whole cost comes from a few wells** (`analyze_cost.py`, output in `results/cost_breakdown.txt`).
+  Ranking test wells by how much their true series rises in months 13 to 60 (a split made after the
+  fact, so these wells cannot be picked out at forecast time): on the top 10%, the projection raised
+  the MSE by 49%; on the other 90% it lowered it by 0.9%. It lowered the error for 69% of all test
+  wells. Small rises are common (37% of forecast months are above the month before); the cost comes
+  from the large ones, which a monotone forecast cannot follow.
+- **Which wells are kept changes the price.** Keeping only the 942 wells with no zero-production
+  month in months 13 to 60, a cleaning rule that like many such rules uses the whole record, the
+  projection's cost falls from +17.5% to -0.6%.
 
 So the price of the rule depends on which wells are kept and on whether the mean or the median is
 reported. The paper reports a cost of at most 0.5% in MSE for its diffusion model under its own
